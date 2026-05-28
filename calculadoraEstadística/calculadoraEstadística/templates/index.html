@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Estadística</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M12 28 L20 12 L28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="16" y1="22" x2="24" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1>Calc<span>Estad</span></h1>
+      </div>
+      <nav class="sidebar-nav" id="moduleNav">
+        <a href="#" class="nav-item active" data-module="distribuciones" data-section="distribuciones">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Distribuciones de Probabilidad</span>
+        </a>
+        <a href="#" class="nav-item" data-module="muestreo" data-section="muestreo">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-text">Muestreo y Distribuciones</span>
+        </a>
+        <a href="#" class="nav-item" data-module="estimacion" data-section="estimacion">
+          <span class="nav-icon">📏</span>
+          <span class="nav-text">Estimación</span>
+        </a>
+        <a href="#" class="nav-item" data-module="hipotesis_una" data-section="hipotesis_una">
+          <span class="nav-icon">🔬</span>
+          <span class="nav-text">Prueba de Hipótesis (1 muestra)</span>
+        </a>
+        <a href="#" class="nav-item" data-module="hipotesis_dos" data-section="hipotesis_dos">
+          <span class="nav-icon">⚖️</span>
+          <span class="nav-text">Prueba de Hipótesis (2 muestras)</span>
+        </a>
+        <a href="#" class="nav-item" data-module="regresion" data-section="regresion">
+          <span class="nav-icon">📈</span>
+          <span class="nav-text">Regresión y Correlación</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Calculadora Estadística v1.0</p>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="top-bar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <h2 class="page-title" id="pageTitle">Distribuciones de Probabilidad</h2>
+        <div class="top-bar-spacer"></div>
+      </header>
+      <section class="content-area" id="contentArea">
+        <div class="module-banner" id="moduleBanner">
+          <div class="banner-icon">📊</div>
+          <div class="banner-text">
+            <h3>Distribuciones de Probabilidad</h3>
+            <p>Selecciona una operación del panel inferior para comenzar</p>
+          </div>
+        </div>
+        <div class="operations-grid" id="operationsGrid">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Resultados</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCloseBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
